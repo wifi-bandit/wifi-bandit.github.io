@@ -300,3 +300,106 @@ footer .brand { font-size: 1.25rem; color: var(--white) }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none }
 }
+
+/* Hardware photos and chipset reference */
+.hardware-lead, .guide-intro, #connect {
+  display: grid;
+  align-items: center;
+  justify-content: space-between;
+  grid-template-columns: 49% 44%;
+  gap: 2rem;
+}
+.hardware-lead { margin-bottom: 3.5rem }
+.hardware-lead p + p { margin-top: 1rem }
+.hardware-lead strong, .guide strong { color: var(--white) }
+.connect-note {
+  margin-top: 1.8rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--line);
+  font-size: 1.05rem;
+}
+.connect-note a, .guide p a, .gallery figcaption a, .card-photos figcaption a, .chip-table a {
+  color: var(--mint);
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: .2em;
+}
+:is(.connect-note, .guide p, figcaption, .chip-table) a:hover { text-decoration-color: currentColor }
+figure { margin: 0 }
+.gallery { width: min(100%, 29rem); justify-self: center }
+.gallery-views { display: grid; grid-template-columns: 1fr 20%; gap: .9rem }
+.gallery-stage, .thumbnails a, .card-photos img {
+  background: white;
+  border-radius: .75rem;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.gallery-stage img, .thumbnails img, .card-photos img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+}
+.thumbnails { display: grid; gap: .7rem }
+.thumbnails a { padding: .18rem; border: 3px solid transparent; border-radius: .55rem }
+.thumbnails a[aria-current] { border-color: var(--mint); box-shadow: 0 0 0 2px var(--mint) }
+.thumbnails a:hover { border-color: var(--peach) }
+.gallery figcaption, .guide .credit { font-size: .9rem; color: var(--muted); margin-top: .9rem }
+.gallery figcaption { text-align: center }
+.guide main { max-width: 67rem }
+.guide-intro { grid-template-columns: 70% 22% }
+.guide-intro img { display: block; width: 100%; height: auto }
+.guide-intro h1 { font-size: clamp(3rem, 5vw, 4.65rem) }
+.guide h3 { font: 680 1.55rem/1.2 var(--heading); margin: 2rem 0 .65rem }
+.guide p { max-width: 74ch }
+.card-photos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.3rem; margin-top: 2rem }
+.card-photos figure > a { display: block; cursor: zoom-in; border-radius: .75rem }
+.card-photos img { padding: .6rem }
+.card-photos figcaption { color: var(--text); font-size: 1rem; margin: .85rem 0 .5rem; line-height: 1.5 }
+.card-photos figcaption a { display: block; width: fit-content; font-weight: 680; margin-bottom: .35rem; font-size: 1.13rem }
+.guide .chip-table { margin-bottom: 1rem; font-size: 1rem }
+.chip-table th, .chip-table td { padding: .95rem .8rem; vertical-align: middle }
+.chip-table th { white-space: nowrap }
+.chip-table td:not(:last-child) { white-space: nowrap }
+.chip-table .supported { background-color: oklch(90% .125 149 / .08) }
+.guide .chip-table + .credit { margin-bottom: 1.5rem }
+#connect { grid-template-columns: 56% 40% }
+#connect img { width: 100%; max-width: 366px; height: auto; justify-self: center }
+@media (max-width: 940px) {
+  .hardware-lead { grid-template-columns: 1fr; margin-bottom: 2rem }
+  .hardware-lead p { max-width: none }
+  .card-photos { grid-template-columns: 1fr 1fr }
+  .chip-table th, .chip-table td { padding: .85rem .5rem }
+  .guide-intro { grid-template-columns: 72% 21% }
+}
+@media (max-width: 780px) {
+  .guide-intro, #connect { grid-template-columns: 1fr }
+  .guide-intro a { display: none }
+  .chip-table thead { position: absolute; clip-path: inset(50%); width: 1px; overflow: hidden }
+  .chip-table tbody tr {
+    display: grid;
+    grid-template-columns: auto auto auto auto;
+    justify-content: space-between;
+    padding: 1rem .7rem;
+    border-bottom: 1px solid var(--line);
+    gap: .35rem;
+  }
+  .chip-table tbody tr > * { padding: 0; border: 0; font-size: clamp(.8rem, 3.4vw, 1rem) }
+  .chip-table tbody tr > th, .chip-table tbody tr > td:last-child { grid-column: 1 / -1; font-size: 1rem }
+  .chip-table tbody tr > td:nth-child(4)::after { content: ' GHz' }
+  .chip-table tbody tr > td:not(:last-child) { color: var(--muted) }
+  .chip-table tbody tr > th { font-size: 1.12rem }
+}
+@media (max-width: 540px) {
+  .card-photos { gap: .85rem }
+  .card-photos figcaption { font-size: .87rem }
+  .card-photos figcaption a { font-size: .95rem }
+  .gallery-views { gap: .7rem }
+  .thumbnails { gap: .45rem }
+  .thumbnails a { padding: 0 }
+  .guide-intro h1 { font-size: 2.8rem }
+  .guide nav { font-size: .95rem; column-gap: 1.1rem }
+  .guide .switch button { padding-inline: .85rem }
+}

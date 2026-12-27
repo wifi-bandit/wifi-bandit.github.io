@@ -95,8 +95,29 @@
       </div>
     </section>
     <section class="wrap hardware" id="hardware">
-      <h2>Native on macOS</h2>
-      <p>The panel runs on macOS 14 or later with an MT7612U USB adapter. The adapter supports 2.4&nbsp;GHz and 5&nbsp;GHz only.</p>
+      <div class="hardware-lead">
+        <div>
+          <h2>Native on macOS</h2>
+          <p>WiFiBandit’s live panel uses a <strong>MediaTek MT7612U</strong> USB adapter on macOS 14 or later. It covers the 2.4 and 5&nbsp;GHz bands only. The panel includes the driver and firmware.</p>
+          <p>The ALFA AWUS036ACM is one example. To confirm compatibility, open System Information and look for USB ID <code>0e8d:7612</code>.</p>
+          <a class="inline" href="hardware.html">Compare MT76 adapters and Realtek <span aria-hidden="true">→</span></a>
+          <p class="connect-note">Just want to join a Wi-Fi network? On Apple silicon, use <a href="https://mt76-osx.github.io/">mt76-osx ↗</a> with the same adapter.</p>
+        </div>
+        <figure class="gallery">
+          <div class="gallery-views">
+            <div class="gallery-stage" aria-live="polite">
+              <img id="product-photo" width="900" height="900" src="assets/awus036acm.jpg" loading="lazy" alt="ALFA AWUS036ACM with two adjustable antennas and a USB plug">
+            </div>
+            <div class="thumbnails" role="group" aria-label="Adapter and chipset photos">
+              <a href="assets/awus036acm.jpg" aria-current="true"><img src="assets/awus036acm.jpg" alt="ALFA AWUS036ACM with two adjustable antennas and a USB plug" loading="lazy"></a>
+              <a href="assets/awus036acm-front.jpg"><img src="assets/awus036acm-front.jpg" alt="AWUS036ACM front view with its USB connector exposed" loading="lazy"></a>
+              <a href="assets/awus036acm-back.jpg"><img src="assets/awus036acm-back.jpg" alt="AWUS036ACM viewed from behind the antennas" loading="lazy"></a>
+              <a href="assets/mt7612u.webp"><img src="assets/mt7612u.webp" alt="MediaTek MT7612U chip illustration" loading="lazy"></a>
+            </div>
+          </div>
+          <figcaption>Adapter photos by <a href="https://www.alfa.com.tw/products/awus036acm">ALFA Network</a> · Chip image by <a href="https://www.mediatek.com/products/broadband-wifi/mt7612u">MediaTek</a></figcaption>
+        </figure>
+      </div>
       <table id="comparison" aria-label="Three ways to use an MT7612U adapter on a Mac">
         <thead>
           <tr><td></td><th scope="col">WiFiBandit</th><th scope="col">Kali in a VM</th><th scope="col">Kali live USB</th></tr>
@@ -135,6 +156,7 @@
   <footer class="wrap">
     <a class="brand" href="#overview"><img src="assets/mark.svg" width="30" height="30" alt="">WiFiBandit</a>
     <span>Mind your own Wi-Fi.</span>
+    <a href="hardware.html">Hardware guide</a>
     <a href="docs.html">Developer docs ↗</a>
   </footer>
 </body>

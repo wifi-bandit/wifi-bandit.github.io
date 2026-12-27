@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#05082a">
+  <title>MT76 adapter guide | WiFiBandit</title>
+  <meta name="description" content="Identify your Wi-Fi adapter, compare MediaTek MT76 chipsets with Realtek and use an MT7612U to join Wi-Fi on a Mac with mt76-osx.">
+  <link rel="canonical" href="https://wifi-bandit.github.io/hardware.html">
+  <link rel="icon" href="assets/favicon.png" type="image/png" sizes="64x64">
+  <link rel="apple-touch-icon" href="assets/bandit.png">
+  <meta property="og:url" content="https://wifi-bandit.github.io/hardware.html">
+  <meta property="og:title" content="The MT76 adapter guide">
+  <meta property="og:description" content="Which card is which? Compare MediaTek and Realtek adapters and check Mac compatibility.">
+  <meta property="og:image" content="https://wifi-bandit.github.io/assets/wifibandit.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="hardware.js"></script>
+</head>
+<body class="reference guide">
+  <header class="wrap bar">
+    <a class="brand" href="./"><img src="assets/mark.svg" width="36" height="36" alt="">WiFiBandit</a>
+    <a class="button" href="./#hardware">← Overview</a>
+  </header>
+  <main class="wrap">
+    <div class="guide-intro">
+      <div>
+        <h1>The <em>MT76</em> adapter guide</h1>
+        <p>One letter can change the driver you need. For WiFiBandit’s live survey on macOS, look for a <strong>MediaTek MT7612U</strong> with USB ID <code>0e8d:7612</code>.</p>
+      </div>
+      <a href="https://www.mediatek.com/products/broadband-wifi/mt7612u"><img src="assets/mt7612u.webp" alt="MediaTek MT7612U chip specifications" width="500" height="500"></a>
+    </div>
+    <nav aria-label="On this page">
+      <a href="#cards">Card photos ↓</a>
+      <a href="#realtek">MediaTek vs. Realtek ↓</a>
+      <a href="#chips">Compare chips ↓</a>
+      <a href="#connect">Join Wi-Fi ↓</a>
+    </nav>
+    <section id="cards">
+      <h2>Which card is which?</h2>
+      <div class="card-photos">
+        <figure>
+          <a href="assets/awus036acm.jpg"><img src="assets/awus036acm.jpg" width="900" height="900" alt="ALFA AWUS036ACM with two antennas and integrated USB plug"></a>
+          <figcaption><a href="https://www.alfa.com.tw/products/awus036acm">AWUS036ACM</a>MediaTek MT7612U<br>USB · 2×2</figcaption>
+        </figure>
+        <figure>
+          <a href="assets/awus036ach.jpg"><img src="assets/awus036ach.jpg" width="900" height="900" alt="Black ALFA AWUS036ACH with two antennas and a separate USB cable port"></a>
+          <figcaption><a href="https://www.alfa.com.tw/products/awus036ach">AWUS036ACH</a>Realtek RTL8812AU<br>USB · 2×2</figcaption>
+        </figure>
+        <figure>
+          <a href="assets/awus036achm.jpg"><img src="assets/awus036achm.jpg" width="900" height="900" alt="Silver ALFA AWUS036ACHM with one antenna"></a>
+          <figcaption><a href="https://www.alfa.com.tw/products/awus036achm">AWUS036ACHM</a>MediaTek MT7610U<br>USB · 1×1</figcaption>
+        </figure>
+        <figure>
+          <a href="assets/awmc7615p.jpg"><img src="assets/awmc7615p.jpg" width="900" height="900" alt="Bare green ALFA AWMC7615P radio card with a gold edge connector"></a>
+          <figcaption><a href="https://www.alfa.com.tw/products/awmc7615p">AWMC7615P</a>MediaTek MT7615D<br>Mini PCIe</figcaption>
+        </figure>
+      </div>
+      <p class="credit">Photos by ALFA Network. Select a photo to enlarge it or a model name for its specifications.</p>
+      <h3>Check the ID on your Mac</h3>
+      <p>In <strong>System Information → Hardware → USB</strong>, select the adapter. Look for vendor ID <code>0x0e8d</code> and product ID <code>0x7612</code>. Together they form <code>0e8d:7612</code>. The live panel expects exactly one matching device.</p>
+      <p>Other adapters can use the same Linux driver under different IDs. For example, the Netgear A6210 appears as <code>0846:9053</code> in the <a href="https://github.com/torvalds/linux/blob/master/drivers/net/wireless/mediatek/mt76/mt76x2/usb.c">mt76x2u device list</a>. That ID falls outside the current panel’s USB check.</p>
+    </section>
+    <section id="realtek">
+      <h2>Why we chose MediaTek over Realtek</h2>
+      <p>The ALFA <strong>ACM</strong> and <strong>ACH</strong> both carry the AC1200 label. Both cover 2.4 and 5 GHz. On a Mac, the deciding factor is which driver can talk to the chip inside.</p>
+      <h3>One adapter, two Mac apps</h3>
+      <p>WiFiBandit bundles the MT7612U firmware and a Mac port of the <a href="https://github.com/torvalds/linux/tree/master/drivers/net/wireless/mediatek/mt76/mt76x2">Linux mt76x2 driver</a>. It runs in user space, so you can keep System Integrity Protection enabled and skip kernel extensions. For everyday connectivity, <a href="#connect">mt76-osx</a> gives the same adapter a network interface on Apple silicon. Only one driver can control the adapter at a time.</p>
+      <h3>Where the Realtek card fits</h3>
+      <p>The ACH uses a Realtek RTL8812AU. Neither Mac project includes a driver for it. If you already use that card on Linux, the kernel’s <a href="https://github.com/torvalds/linux/blob/master/drivers/net/wireless/realtek/rtw88/Kconfig">rtw88 driver family</a> includes RTL8812AU support. Availability depends on your kernel and distribution.</p>
+      <p>Our preference comes down to Mac compatibility. The AC1200 label alone tells you very little about actual speed, range or driver quality.</p>
+    </section>
+    <section id="chips">
+      <h2>Compare MT76 chipsets</h2>
+      <p><a href="https://github.com/torvalds/linux/tree/master/drivers/net/wireless/mediatek/mt76">mt76</a> is a family of Linux drivers. MediaTek’s <a href="https://www.mediatek.com/products/networking-and-connectivity/broadband-wifi">Wi-Fi 4 and 5 catalog</a> includes both external USB radios and PCIe chips for internal cards and routers. In the table, 2×2 means two transmit and two receive chains. Rates are theoretical link speeds.</p>
+      <div class="switch" role="group" aria-label="Filter chips by interface" hidden>
+        <button type="button" data-filter="all" aria-pressed="true">All chips</button>
+        <button type="button" data-filter="USB" aria-pressed="false">USB</button>
+        <button type="button" data-filter="PCIe" aria-pressed="false">PCIe</button>
+      </div>
+      <table class="chip-table" aria-label="MediaTek chipset specifications">
+        <thead><tr><th scope="col">Chip</th><th scope="col">Bus</th><th scope="col">Standard</th><th scope="col">GHz</th><th scope="col">Tx × Rx</th><th scope="col">What changes</th></tr></thead>
+        <tbody>
+          <tr data-bus="USB" class="supported"><th scope="row"><a href="https://www.mediatek.com/products/broadband-wifi/mt7612u">MT7612U</a></th><td>USB 3.0</td><td>Wi-Fi 5</td><td>2.4 + 5</td><td>2×2</td><td>Up to 866 Mbps. Live survey with USB ID <code>0e8d:7612</code>.</td></tr>
+          <tr data-bus="USB"><th scope="row"><a href="https://www.mediatek.com/products/broadband-wifi/mt7610u">MT7610U</a></th><td>USB 2.0</td><td>Wi-Fi 5</td><td>2.4 + 5</td><td>1×1</td><td>One radio chain per direction. Up to 433 Mbps.</td></tr>
+          <tr data-bus="USB"><th scope="row"><a href="https://www.mediatek.com/products/broadband-wifi/mt7662u">MT7662U</a></th><td>USB 3.0</td><td>Wi-Fi 5</td><td>2.4 + 5</td><td>2×2</td><td>Combines dual-band Wi-Fi and Bluetooth.</td></tr>
+          <tr data-bus="USB"><th scope="row"><a href="https://www.mediatek.com/products/broadband-wifi/mt7601u">MT7601U</a></th><td>USB 2.0</td><td>Wi-Fi 4</td><td>2.4</td><td>1×1</td><td>Single-band, up to 150 Mbps.</td></tr>
+          <tr data-bus="USB"><th scope="row"><a href="https://www.mediatek.com/products/broadband-wifi/mt7603u">MT7603U</a></th><td>USB 2.0</td><td>Wi-Fi 4</td><td>2.4</td><td>2×2</td><td>Two chains, up to 300 Mbps on 2.4 GHz.</td></tr>
+          <tr data-bus="PCIe"><th scope="row"><a href="https://www.mediatek.com/products/broadband-wifi/mt7601e">MT7601E</a></th><td>PCIe</td><td>Wi-Fi 4</td><td>2.4</td><td>1×1</td><td>Single-chain 2.4 GHz radio for internal use.</td></tr>
+          <tr data-bus="PCIe"><th scope="row"><a href="https://www.mediatek.com/products/broadband-wifi/mt7603e">MT7603E</a></th><td>PCIe</td><td>Wi-Fi 4</td><td>2.4</td><td>2×2</td><td>Two 2.4 GHz chains on a PCIe bus.</td></tr>
+          <tr data-bus="PCIe"><th scope="row"><a href="https://www.mediatek.com/products/broadband-wifi/mt7610e">MT7610E</a></th><td>PCIe</td><td>Wi-Fi 5</td><td>5</td><td>1×1</td><td>5 GHz only, unlike the dual-band MT7610U.</td></tr>
+          <tr data-bus="PCIe"><th scope="row"><a href="https://www.mediatek.com/products/broadband-wifi/mt7612e">MT7612E</a></th><td>PCIe</td><td>Wi-Fi 5</td><td>2.4 + 5</td><td>2×2</td><td>Same 866 Mbps peak as the U model, different connector.</td></tr>
+          <tr data-bus="PCIe"><th scope="row"><a href="https://www.mediatek.com/products/broadband-wifi/mt7662e">MT7662E</a></th><td>PCIe</td><td>Wi-Fi 5</td><td>2.4 + 5</td><td>2×2</td><td>PCIe Wi-Fi and Bluetooth combo.</td></tr>
+          <tr data-bus="PCIe"><th scope="row"><a href="https://www.mediatek.com/products/broadband-wifi/mt7615s">MT7615S</a></th><td>PCIe</td><td>Wi-Fi 4</td><td>2.4 + 5</td><td>3×3</td><td>Three chains with 802.11n, up to 600 Mbps.</td></tr>
+          <tr data-bus="PCIe"><th scope="row"><a href="https://www.mediatek.com/products/broadband-wifi/mt7615b">MT7615B</a></th><td>PCIe</td><td>Wi-Fi 5</td><td>2.4 + 5</td><td>3×3</td><td>Three chains with 802.11ac, up to 1,300 Mbps.</td></tr>
+          <tr data-bus="PCIe"><th scope="row"><a href="https://www.mediatek.com/products/broadband-wifi/mt7615">MT7615</a></th><td>PCIe</td><td>Wi-Fi 5</td><td>2.4 + 5</td><td>4×4</td><td>Four chains for access points, up to 1,733 Mbps.</td></tr>
+        </tbody>
+      </table>
+      <p class="credit">Chip names link to MediaTek’s specifications. Chip image by MediaTek.</p>
+      <p>You may also see <a href="https://github.com/torvalds/linux/blob/master/drivers/net/wireless/mediatek/mt76/mt7615/Kconfig">MT7663 variants</a>. The U, E and S versions use USB, PCIe and SDIO respectively. Even the 2×2 Wi-Fi 5 USB version needs a different driver from the MT7612U.</p>
+    </section>
+    <section id="connect">
+      <div>
+        <h2>Just joining Wi-Fi?</h2>
+        <p>Use <a href="https://mt76-osx.github.io/">mt76-osx</a> on an Apple silicon Mac running macOS 14 or later. Its menu bar app lets you choose a network and connect through the USB adapter. Close WiFiBandit first so the driver can claim the radio.</p>
+        <p>The project has tested the MT7612U on 5 GHz WPA2 and WPA3 networks. Its <a href="https://mt76-osx.github.io/#status">test notes</a> list the limits, including 2.4 GHz joins and sleep/wake behavior.</p>
+        <a class="inline" href="https://mt76-osx.github.io/#install">Get the Mac driver and install guide ↗</a>
+      </div>
+      <img src="assets/mt76-osx.png" loading="lazy" alt="mt76-osx menu bar panel connected to Orchard on 5 GHz" width="366" height="305">
+    </section>
+  </main>
+  <footer class="wrap"><a href="./#hardware">← WiFiBandit</a><a href="docs.html">Developer docs</a><a href="#top">Back to top ↑</a></footer>
+</body>
+</html>

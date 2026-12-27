@@ -1,6 +1,19 @@
 const menu = document.querySelector('.menu');
 const navigation = document.querySelector('nav');
 
+const productPhoto = document.querySelector('#product-photo');
+const thumbnails = document.querySelectorAll('.thumbnails a');
+for (const link of thumbnails) {
+  link.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    for (const thumb of thumbnails) thumb.removeAttribute('aria-current');
+    link.setAttribute('aria-current', 'true');
+    productPhoto.alt = link.querySelector('img').alt;
+    productPhoto.src = link.href;
+  });
+}
+
 function setMenu(open) {
   menu.setAttribute('aria-expanded', String(open));
   navigation.classList.toggle('open', open);
