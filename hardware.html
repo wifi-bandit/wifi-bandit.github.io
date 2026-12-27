@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#05082a">
   <title>MT76 adapter guide | WiFiBandit</title>
-  <meta name="description" content="Identify your Wi-Fi adapter, compare MediaTek MT76 chipsets with Realtek and use an MT7612U to join Wi-Fi on a Mac with mt76-osx.">
+  <meta name="description" content="Identify your Wi-Fi adapter, compare MediaTek MT76 chipsets with Realtek and use an MT7612U to join Wi-Fi on a Mac with mt76x2u-osx.">
   <link rel="canonical" href="https://wifi-bandit.github.io/hardware.html">
   <link rel="icon" href="assets/favicon.png" type="image/png" sizes="64x64">
   <link rel="apple-touch-icon" href="assets/bandit.png">
@@ -65,7 +65,7 @@
       <h2>Why we chose MediaTek over Realtek</h2>
       <p>The ALFA <strong>ACM</strong> and <strong>ACH</strong> both carry the AC1200 label. Both cover 2.4 and 5 GHz. On a Mac, the deciding factor is which driver can talk to the chip inside.</p>
       <h3>One adapter, two Mac apps</h3>
-      <p>WiFiBandit bundles the MT7612U firmware and a Mac port of the <a href="https://github.com/torvalds/linux/tree/master/drivers/net/wireless/mediatek/mt76/mt76x2">Linux mt76x2 driver</a>. It runs in user space, so you can keep System Integrity Protection enabled and skip kernel extensions. For everyday connectivity, <a href="#connect">mt76-osx</a> gives the same adapter a network interface on Apple silicon. Only one driver can control the adapter at a time.</p>
+      <p>WiFiBandit bundles the MT7612U firmware and a Mac port of the <a href="https://github.com/torvalds/linux/tree/master/drivers/net/wireless/mediatek/mt76/mt76x2">Linux mt76x2 driver</a>. It runs in user space, so you can keep System Integrity Protection enabled and skip kernel extensions. For everyday connectivity, <a href="#connect">mt76x2u-osx</a> gives the same adapter a network interface on Apple silicon. Only one driver can control the adapter at a time.</p>
       <h3>Where the Realtek card fits</h3>
       <p>The ACH uses a Realtek RTL8812AU. Neither Mac project includes a driver for it. If you already use that card on Linux, the kernel’s <a href="https://github.com/torvalds/linux/blob/master/drivers/net/wireless/realtek/rtw88/Kconfig">rtw88 driver family</a> includes RTL8812AU support. Availability depends on your kernel and distribution.</p>
       <p>Our preference comes down to Mac compatibility. The AC1200 label alone tells you very little about actual speed, range or driver quality.</p>
@@ -102,11 +102,11 @@
     <section id="connect">
       <div>
         <h2>Just joining Wi-Fi?</h2>
-        <p>Use <a href="https://mt76-osx.github.io/">mt76-osx</a> on an Apple silicon Mac running macOS 14 or later. Its menu bar app lets you choose a network and connect through the USB adapter. Close WiFiBandit first so the driver can claim the radio.</p>
-        <p>The project has tested the MT7612U on 5 GHz WPA2 and WPA3 networks. Its <a href="https://mt76-osx.github.io/#status">test notes</a> list the limits, including 2.4 GHz joins and sleep/wake behavior.</p>
-        <a class="inline" href="https://mt76-osx.github.io/#install">Get the Mac driver and install guide ↗</a>
+        <p>Use <a href="https://mt76x2u-osx.github.io/">mt76x2u-osx</a> on an Apple silicon Mac running macOS 14 or later. Its menu bar app lets you choose a network and connect through the USB adapter. Close WiFiBandit first so the driver can claim the radio.</p>
+        <p>The project has tested the MT7612U on 5 GHz WPA2 and WPA3 networks. Its <a href="https://mt76x2u-osx.github.io/#status">test notes</a> list the limits, including 2.4 GHz joins and sleep/wake behavior.</p>
+        <a class="inline" href="https://mt76x2u-osx.github.io/#install">Get the Mac driver and install guide ↗</a>
       </div>
-      <img src="assets/mt76-osx.png" loading="lazy" alt="mt76-osx menu bar panel connected to Orchard on 5 GHz" width="366" height="305">
+      <img src="assets/mt76x2u-osx.png" loading="lazy" alt="mt76x2u-osx menu bar panel connected to Orchard on 5 GHz" width="366" height="305">
     </section>
   </main>
   <footer class="wrap"><a href="./#hardware">← WiFiBandit</a><a href="docs.html">Developer docs</a><a href="#top">Back to top ↑</a></footer>
