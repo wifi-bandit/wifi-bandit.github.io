@@ -18,7 +18,7 @@
   <meta property="og:image:height" content="640">
   <meta property="og:image:alt" content="WiFiBandit. Built in Rust. Powered by mild paranoia. Bandit watches the skyline from his rooftop.">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="style.css?v=panel2">
+  <link rel="stylesheet" href="style.css?v=panel3">
 </head>
 <body class="reference">
   <header class="wrap bar">
@@ -76,15 +76,16 @@
       <table>
         <thead><tr><th>Interface</th><th>Radio support</th></tr></thead>
         <tbody>
-          <tr><td>macOS panel</td><td>macOS 14+ with an MT7612U USB adapter. The driver and firmware ship inside the panel.</td></tr>
+          <tr><td>macOS panel</td><td>macOS 14+ on Apple silicon, with an MT7612U USB adapter for live radio work. The survey driver and firmware ship inside the panel; monitor capture and injection use Kismet’s <code>uwifi</code>.</td></tr>
           <tr><td>macOS CLI</td><td>Built-in Wi-Fi for passive surveys. The native USB backend uses an MT7612U adapter with uwifi and its firmware.</td></tr>
           <tr><td>Linux CLI</td><td>The guest backend uses Linux wireless tools in Kali. A virtual machine needs a compatible USB adapter passed through from the host.</td></tr>
         </tbody>
       </table>
       <p>Use WiFiBandit only on networks you own or have permission to test. Survey data may include nearby devices. Keep real network identifiers and captures out of public reports.</p>
+      <a class="inline" href="https://github.com/wifi-bandit/wifi-bandit/releases/latest">Download WiFiBandit for macOS <span aria-hidden="true">→</span></a>
       <a class="inline" href="hardware.html">Compare MT76 chipsets and check your USB ID →</a>
     </section>
   </main>
-  <footer class="wrap"><a href="./">← WiFiBandit</a><a href="#top">Back to top ↑</a></footer>
+  <footer class="wrap"><a href="./">← WiFiBandit</a><a href="https://github.com/wifi-bandit/wifi-bandit">Source</a><a href="#top">Back to top ↑</a></footer>
 </body>
 </html>

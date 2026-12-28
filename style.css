@@ -119,7 +119,15 @@ nav { gap: clamp(1.75rem, 3vw, 3.25rem); color: var(--text); font-size: 1rem; fo
   text-wrap: balance;
   max-width: 48vw;
 }
-.actions { gap: 1rem }
+.actions { gap: 1rem; flex-wrap: wrap }
+.hero .download-note {
+  margin: .9rem 0 0;
+  color: var(--muted);
+  font-size: .92rem;
+  max-width: min(43vw, 34rem);
+}
+.hero .download-note a { color: var(--white); text-decoration: underline; text-underline-offset: .2em }
+.hero .download-note a:hover { color: var(--mint) }
 .split, .hardware {
   padding-block: clamp(4rem, 7vw, 8rem);
   border-bottom: 1px solid var(--line);
@@ -261,6 +269,7 @@ footer .brand { font-size: 1.25rem; color: var(--white) }
   h1 { font-size: clamp(2.6rem, 15vw, 4.4rem) }
   .hero .tagline { max-width: 90%; font-size: clamp(1.35rem, 4vw, 1.6rem) }
   .hero p { margin: 1.15rem auto 1.55rem; max-width: min(91%, 28rem); font-size: 1.08rem }
+  .hero .download-note { margin: .8rem auto 0; max-width: min(91%, 28rem); font-size: .88rem }
   .hero .scene { height: min(79vw, 32rem); object-position: 98% bottom; mask-image: linear-gradient(transparent, black 11%) }
   .actions { justify-content: center }
   footer { flex-wrap: wrap }

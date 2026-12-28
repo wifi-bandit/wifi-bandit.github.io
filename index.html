@@ -19,8 +19,8 @@
   <meta property="og:image:alt" content="WiFiBandit. Built in Rust. Powered by mild paranoia. Bandit watches the skyline from his rooftop.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="assets/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=panel2">
-  <script defer src="app.js?v=panel2"></script>
+  <link rel="stylesheet" href="style.css?v=panel3">
+  <script defer src="app.js?v=panel3"></script>
 </head>
 <body>
   <a class="skip" href="#overview">Skip to overview</a>
@@ -49,7 +49,11 @@
         <p class="tagline">Built in Rust. <span>Powered by mild paranoia.</span></p>
         <p>Audit your own WPA2 and WPA3 networks with a native macOS panel or a command-line tool for macOS and Linux.</p>
         <div class="actions">
-          <a class="button primary" href="#architecture">
+          <a class="button primary" href="https://github.com/wifi-bandit/wifi-bandit/releases/latest/download/WiFiBandit-latest.dmg">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+            Download for macOS
+          </a>
+          <a class="button" href="#architecture">
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M2 9h20M8 9v11"/></svg>
             Preview the GUI
           </a>
@@ -58,6 +62,7 @@
             Explore the CLI
           </a>
         </div>
+        <p class="download-note">Apple silicon · macOS 14 or later · signed and notarized · <a href="https://github.com/wifi-bandit/wifi-bandit/releases/latest/download/SHA256SUMS">checksums</a></p>
       </div>
     </section>
     <section class="wrap split" id="architecture">
@@ -143,7 +148,7 @@
       <h2>FAQ</h2>
       <div>
         <details><summary>Where can I get the app?</summary>
-          <p>WiFiBandit is in development. The source repository is still private, and there’s no public download yet. You can explore the data format in the <a href="docs.html">developer docs</a>.</p>
+          <p>Download WiFiBandit for Apple silicon (macOS 14 or later) from <a href="https://github.com/wifi-bandit/wifi-bandit/releases">GitHub Releases</a>. The app is signed with a Developer ID and notarized by Apple. The source, under the GPL, is in the <a href="https://github.com/wifi-bandit/wifi-bandit">wifi-bandit/wifi-bandit</a> repository.</p>
         </details>
         <details><summary>Does this website scan my network?</summary>
           <p>No. Both previews use the same fictional survey. The website runs entirely in your browser and doesn’t ask for network access or credentials.</p>
@@ -165,6 +170,7 @@
     <span>Mind your own Wi-Fi.</span>
     <a href="hardware.html">Hardware guide</a>
     <a href="docs.html">Developer docs ↗</a>
+    <a href="https://github.com/wifi-bandit/wifi-bandit">Source ↗</a>
   </footer>
 </body>
 </html>
