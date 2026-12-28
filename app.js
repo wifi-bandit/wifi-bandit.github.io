@@ -48,15 +48,24 @@ for (const token of sample.split(/("[^"]*"|-?\d+)/g)) {
 }
 for (const ap of survey.aps) {
   const row = document.querySelector('#panel tbody').insertRow();
-  for (const value of [ap.bssid, ap.channel, ap.signal + ' dBm']) {
-    row.insertCell().textContent = value;
+  row.insertCell().textContent = ap.bssid;
+  row.insertCell().textContent = ap.channel;
+  const signal = row.insertCell();
+  const bars = document.createElement('span');
+  bars.className = 'bars';
+  bars.setAttribute('aria-hidden', 'true');
+  for (let i = 0; i < 4; i++) {
+    const bar = document.createElement('i');
+    if (i === 3 && ap.signal < -60) bar.className = 'dim';
+    bars.append(bar);
   }
+  signal.append(bars, ap.signal + ' dBm');
 }
 
 const copy = document.querySelector('#copy');
 const statusText = document.querySelector('#status');
 const caption = document.querySelector('#caption');
-const cliCaption = caption.innerHTML;
+const panelCaption = caption.innerHTML;
 const buttons = document.querySelectorAll('[data-view]');
 function showView(view) {
   const panel = view === 'panel';
@@ -66,17 +75,18 @@ function showView(view) {
   document.querySelector('#panel').hidden = !panel;
   document.querySelector('#cli').hidden = panel;
   document.querySelector('#filename').textContent = panel ? 'WiFiBandit' : 'survey.json';
-  document.querySelector('#format').textContent = panel ? 'Simplified panel view' : 'Selected JSON fields';
-  caption.innerHTML = panel
-    ? 'The panel groups both radios under <code>Rooftop</code>. Each keeps its own channel and signal reading.'
-    : cliCaption;
+  document.querySelector('#format').textContent = panel ? 'Interactive preview' : 'Selected JSON fields';
+  caption.innerHTML = panel ? panelCaption
+    : 'Two entries in <code>aps</code> share the name <code>Rooftop</code>. <a href="docs.html#json">See the field reference →</a>';
   copy.hidden = panel;
   statusText.textContent = '';
 }
 for (const button of buttons) {
   button.addEventListener('click', () => showView(button.dataset.view));
 }
-document.querySelector('.primary').addEventListener('click', () => showView('cli'));
+for (const link of document.querySelectorAll('a[href="#architecture"]')) {
+  link.addEventListener('click', () => showView('panel'));
+}
 
 let resetStatus;
 copy.addEventListener('click', async () => {

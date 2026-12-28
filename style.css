@@ -403,3 +403,42 @@ figure { margin: 0 }
   .guide nav { font-size: .95rem; column-gap: 1.1rem }
   .guide .switch button { padding-inline: .85rem }
 }
+
+/* The panel and JSON views use the same fictional radios. */
+#architecture .window { box-shadow: 0 1.5rem 4rem #03041d66 }
+#panel { font-family: Figtree, system-ui, sans-serif; background: linear-gradient(140deg, #29345366, transparent) }
+.panel-top { justify-content: flex-start; gap: 1rem; margin-block: 1rem 2rem }
+.panel-top img { padding: .6rem; width: 3.2rem; height: 3.2rem; background: #a1f3b210; border-radius: .85rem }
+.panel-top span { display: block; color: var(--muted); font-size: .95rem }
+.network { background: #ffffff06; border: 1px solid var(--line); border-radius: .8rem; overflow: hidden }
+.network:last-child { border-bottom: 1px solid var(--line) }
+.network summary { padding: 1rem 1.2rem; gap: .75rem; background: #a1f3b211; font-size: 1.13rem; color: var(--white) }
+.network summary:focus-visible { outline-offset: -4px }
+.network summary::after { display: none }
+.network summary::before { content: ''; width: .43rem; height: .43rem; color: var(--mint); border-right: 2px solid; border-bottom: 2px solid; transform: rotate(-45deg) }
+.network[open] summary::before { transform: translateY(-2px) rotate(45deg) }
+.network small { margin-left: auto; font-size: .9rem; font-weight: 500; color: var(--mint) }
+.network table { width: calc(100% - 2.4rem); margin: .2rem auto .5rem; font: .9rem/1.45 var(--mono) }
+.network tbody tr:last-child td { border: 0 }
+.network :is(th,td):last-child { text-align: right; white-space: nowrap; padding-left: .3rem }
+.network :is(th,td):nth-child(2) { text-align: center }
+.bars { display: inline-flex; gap: 2px; align-items: flex-end; margin-right: .55rem }
+.bars i { width: .23rem; height: .32rem; background: var(--mint); border-radius: 1px }
+.bars i:nth-child(2) { height: .52rem }
+.bars i:nth-child(3) { height: .72rem }
+.bars i:nth-child(4) { height: .92rem }
+.bars i.dim { opacity: .2 }
+#architecture .note span { margin: 0 }
+.text-link, #caption a { color: var(--mint); text-decoration: underline; text-underline-offset: .2em }
+#cli-examples h3 { margin: 1.6rem 0 .6rem; font-size: 1.15rem }
+.example { background: var(--surface); padding: 1.1rem 1.35rem; border: 1px solid var(--line); border-radius: .75rem; font-size: 1rem; margin-bottom: .85rem; white-space: pre-wrap; overflow-wrap: anywhere }
+.example samp { display: block; color: var(--white); font: .95rem var(--mono); margin-top: .6rem }
+#panel { container-type: inline-size }
+@container (max-width: 430px) {
+  .network table { font-size: clamp(.68rem, 3.1cqw, .88rem); width: calc(100% - 1.25rem) }
+  .bars { display: none }
+}
+@container (max-width: 270px) {
+  .network table { font-size: .62rem }
+  .network :is(th,td):first-child { max-width: 9.5em; overflow-wrap: anywhere }
+}

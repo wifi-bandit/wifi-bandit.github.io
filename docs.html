@@ -18,7 +18,7 @@
   <meta property="og:image:height" content="640">
   <meta property="og:image:alt" content="WiFiBandit. Built in Rust. Powered by mild paranoia. Bandit watches the skyline from his rooftop.">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=panel2">
 </head>
 <body class="reference">
   <header class="wrap bar">
@@ -29,10 +29,23 @@
     <h1>Developer docs</h1>
     <p>WiFiBandit has two Rust crates. The <code>wifi-audit</code> crate provides the CLI and shared library. The <code>wifi-gui</code> crate builds the macOS panel with eframe.</p>
     <nav aria-label="On this page">
+      <a href="#cli-examples">CLI examples ↓</a>
       <a href="#json">Survey JSON ↓</a>
       <a href="#panel-data">Panel behavior ↓</a>
       <a href="#platforms">Platforms ↓</a>
     </nav>
+    <section id="cli-examples">
+      <h2>Command-line examples</h2>
+      <p>Use the same fictional data as the <a class="text-link" href="./#architecture">macOS panel preview</a>. <a class="text-link" href="survey.json" download>Download survey.json</a> and open a terminal in the folder where you saved it. These examples use <code>jq</code> and run offline.</p>
+      <h3>Count the radios</h3>
+      <pre class="example" tabindex="0"><code>jq '.aps | length' survey.json</code><samp>2</samp></pre>
+      <h3>List each network name once</h3>
+      <pre class="example" tabindex="0"><code>jq -r '[.aps[].essid] | unique[]' survey.json</code><samp>Rooftop</samp></pre>
+      <p>Both entries share the same name, so the panel shows one expandable row.</p>
+      <h3>Read the sample with Python</h3>
+      <pre class="example" tabindex="0"><code>python3 -m json.tool survey.json</code></pre>
+      <p>This prints the whole file with indentation. You only need Python 3 for this example.</p>
+    </section>
     <section id="json">
       <h2>Survey JSON</h2>
       <p>The CLI’s <code>--json</code> output is an object containing an <code>aps</code> array. Each object in the array describes one access point. The panel reads this format from standard output.</p>

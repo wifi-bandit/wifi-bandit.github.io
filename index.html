@@ -19,8 +19,8 @@
   <meta property="og:image:alt" content="WiFiBandit. Built in Rust. Powered by mild paranoia. Bandit watches the skyline from his rooftop.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="assets/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css">
-  <script defer src="app.js"></script>
+  <link rel="stylesheet" href="style.css?v=panel2">
+  <script defer src="app.js?v=panel2"></script>
 </head>
 <body>
   <a class="skip" href="#overview">Skip to overview</a>
@@ -50,11 +50,12 @@
         <p>Audit your own WPA2 and WPA3 networks with a native macOS panel or a command-line tool for macOS and Linux.</p>
         <div class="actions">
           <a class="button primary" href="#architecture">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M2 9h20M8 9v11"/></svg>
+            Preview the GUI
+          </a>
+          <a class="button" href="docs.html#cli-examples">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 5 7 7-7 7m9-1h7"/></svg>
             Explore the CLI
-          </a>
-          <a class="button" href="#hardware">Hardware requirements
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg>
           </a>
         </div>
       </div>
@@ -62,36 +63,42 @@
     <section class="wrap split" id="architecture">
       <div class="copy">
         <h2>Under the hood</h2>
-        <p>The Rust CLI writes survey results as JSON. The macOS panel reads that same output and groups access points by network name.</p>
+        <p>One network, two radios. The Rust CLI writes a JSON entry for each radio. The macOS panel groups them under one network name.</p>
         <div class="switch" role="group" aria-label="Sample survey format">
-          <button type="button" aria-pressed="true" data-view="cli">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 5 7 7-7 7m9-1h7"/></svg>CLI output
-          </button>
-          <button type="button" aria-pressed="false" data-view="panel">
+          <button type="button" aria-pressed="true" aria-controls="panel" data-view="panel">
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M2 9h20M8 9v11"/></svg>macOS panel
           </button>
+          <button type="button" aria-pressed="false" aria-controls="cli" data-view="cli">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 5 7 7-7 7m9-1h7"/></svg>Raw JSON
+          </button>
         </div>
-        <p id="caption" aria-live="polite">Each entry in <code>aps</code> represents one radio. Here, two radios share the name <code>Rooftop</code>.</p>
-        <a class="inline" href="docs.html#json">Read the JSON reference <span aria-hidden="true">→</span></a>
+        <p id="caption" aria-live="polite">Expand or collapse <code>Rooftop</code> to see how the panel groups the two entries.</p>
+        <a class="inline" href="docs.html#cli-examples">Try the command-line examples <span aria-hidden="true">→</span></a>
       </div>
       <div class="window">
         <div class="titlebar">
           <span class="lights" aria-hidden="true"></span>
-          <span id="filename">survey.json</span>
-          <button id="copy" aria-label="Copy sample JSON" title="Copy sample JSON" type="button">
+          <span id="filename">WiFiBandit</span>
+          <button hidden id="copy" aria-label="Copy sample JSON" title="Copy sample JSON" type="button">
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h1"/></svg>
           </button>
           <span id="status" role="status"></span>
         </div>
-        <pre id="cli" tabindex="0" aria-label="Example JSON excerpt"><code id="output"></code></pre>
-        <div id="panel" hidden>
-          <div class="panel-top"><strong>Rooftop</strong>2 access points</div>
-          <table>
-            <thead><tr><th>BSSID</th><th>Channel</th><th>Signal</th></tr></thead>
-            <tbody></tbody>
-          </table>
+        <pre hidden id="cli" tabindex="0" aria-label="Example JSON excerpt"><code id="output"></code></pre>
+        <div id="panel">
+          <div class="panel-top">
+            <img src="assets/mark.svg" width="32" height="32" alt="">
+            <div><strong>Networks</strong><span>1 network · 2 access points</span></div>
+          </div>
+          <details class="network" open>
+            <summary><span>Rooftop</span><small>2 radios</small></summary>
+            <table aria-label="Fictional Rooftop radios">
+              <thead><tr><th>BSSID</th><th>Channel</th><th>Signal</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </details>
         </div>
-        <div class="note">Fictional data <span>·</span> <span id="format">Selected JSON fields</span></div>
+        <div class="note"><span id="format">Interactive preview</span> · Fictional data</div>
       </div>
     </section>
     <section class="wrap hardware" id="hardware">

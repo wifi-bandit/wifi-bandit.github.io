@@ -1,0 +1,16 @@
+{
+  "aps": [
+    {
+      "essid": "Rooftop",
+      "bssid": "02:00:00:00:00:01",
+      "channel": 6,
+      "signal": -51
+    },
+    {
+      "essid": "Rooftop",
+      "bssid": "02:00:00:00:00:02",
+      "channel": 36,
+      "signal": -63
+    }
+  ]
+}
