@@ -1,0 +1,15 @@
+<?xml version="1.0" standalone="yes"?>
+<rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0">
+    <channel>
+        <title>WiFiBandit</title>
+        <item>
+            <title>0.1.2</title>
+            <pubDate>Mon, 28 Dec 2026 17:39:39 +0100</pubDate>
+            <link>https://wifi-bandit.github.io</link>
+            <sparkle:version>0.1.2</sparkle:version>
+            <sparkle:shortVersionString>0.1.2</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <enclosure url="https://github.com/wifi-bandit/wifi-bandit/releases/download/v0.1.2/WiFiBandit-0.1.2.dmg" length="11022422" type="application/octet-stream" sparkle:edSignature="tCpmoKT37Jj5fj1E+dLQ9VkRLDpbtkjatRD0AMcLE3KN9zpePD53i45gjnaDiie+28CQ/uovwZgftZw5uNqGCQ=="/>
+        </item>
+    </channel>
+</rss>
