@@ -19,7 +19,7 @@
   <meta property="og:image:alt" content="WiFiBandit. Built in Rust. Powered by mild paranoia. Bandit watches the skyline from his rooftop.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="assets/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=panel3">
+  <link rel="stylesheet" href="style.css?v=screens1">
   <script defer src="app.js?v=panel3"></script>
 </head>
 <body>
@@ -32,6 +32,7 @@
     <nav id="navigation" aria-label="Main">
       <a href="#overview" aria-current="location">Overview</a>
       <a href="#architecture">Architecture</a>
+      <a href="#screens">Screens</a>
       <a href="#hardware">Hardware</a>
       <a href="#faq">FAQ</a>
     </nav>
@@ -53,7 +54,7 @@
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
             Download for macOS
           </a>
-          <a class="button" href="#architecture">
+          <a class="button" href="#screens">
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M2 9h20M8 9v11"/></svg>
             Preview the GUI
           </a>
@@ -104,6 +105,40 @@
           </details>
         </div>
         <div class="note"><span id="format">Interactive preview</span> · Fictional data</div>
+      </div>
+    </section>
+    <!--
+      App screenshots. Replace the four files in assets/screens/ (survey.png,
+      tools.png, captures.png, settings.png) with real WiFiBandit captures. Keep them:
+        - titled "WiFiBandit" in the window bar (not the old "Wi-Fi Audit"),
+        - free of real paths and usernames (no /Users/<name>/...) and of real
+          SSIDs/BSSIDs: use fictional networks like the sample above, with
+          locally-administered addresses (02:00:00:00:00:0x),
+        - light mode, the same window size, captured at 2x (retina).
+      Intrinsic ratio is 1240x808. The committed files are placeholders.
+    -->
+    <section class="wrap screens" id="screens">
+      <div class="screens-lead">
+        <h2>A look at the panel</h2>
+        <p>Four tabs, one window. Survey your own networks, reach for the extra tools, browse what you have captured, and set up the radio &mdash; all without leaving macOS.</p>
+      </div>
+      <div class="shots">
+        <figure>
+          <a href="assets/screens/survey.png"><img src="assets/screens/survey.png" width="1240" height="808" loading="lazy" alt="WiFiBandit Network survey tab: a table of access points in range with channel, signal and client count."></a>
+          <figcaption><strong>Network survey.</strong> Every access point in range, one row each — channel, signal and AP-reported clients.</figcaption>
+        </figure>
+        <figure>
+          <a href="assets/screens/tools.png"><img src="assets/screens/tools.png" width="1240" height="808" loading="lazy" alt="WiFiBandit Tools tab: a capture browser, a password-policy check and a file catalog."></a>
+          <figcaption><strong>Tools.</strong> The capture browser, a password-policy check and the file catalog, kept out of the radio flow.</figcaption>
+        </figure>
+        <figure>
+          <a href="assets/screens/captures.png"><img src="assets/screens/captures.png" width="1240" height="808" loading="lazy" alt="WiFiBandit Captures view: a list of .22000 files with reveal and delete actions."></a>
+          <figcaption><strong>Captures.</strong> Browse, inspect, reveal or delete each <code>.22000</code> in the output folder.</figcaption>
+        </figure>
+        <figure>
+          <a href="assets/screens/settings.png"><img src="assets/screens/settings.png" width="1240" height="808" loading="lazy" alt="WiFiBandit Settings: radio backend, regulatory country and survey duration."></a>
+          <figcaption><strong>Settings.</strong> Choose the radio backend and regulatory country, and how long each scan listens.</figcaption>
+        </figure>
       </div>
     </section>
     <section class="wrap hardware" id="hardware">

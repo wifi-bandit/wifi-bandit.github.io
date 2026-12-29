@@ -128,7 +128,7 @@ nav { gap: clamp(1.75rem, 3vw, 3.25rem); color: var(--text); font-size: 1rem; fo
 }
 .hero .download-note a { color: var(--white); text-decoration: underline; text-underline-offset: .2em }
 .hero .download-note a:hover { color: var(--mint) }
-.split, .hardware {
+.split, .hardware, .screens {
   padding-block: clamp(4rem, 7vw, 8rem);
   border-bottom: 1px solid var(--line);
   scroll-margin-top: -1rem;
@@ -412,6 +412,26 @@ figure { margin: 0 }
   .guide nav { font-size: .95rem; column-gap: 1.1rem }
   .guide .switch button { padding-inline: .85rem }
 }
+
+/* App screenshots */
+.screens-lead { margin-bottom: clamp(2rem, 4vw, 3rem) }
+.screens-lead p { margin-top: 1rem }
+.shots { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.1rem, 2.5vw, 2rem) }
+.shots figure > a {
+  display: block;
+  border: 1px solid var(--line);
+  border-radius: .9rem;
+  overflow: hidden;
+  background: oklch(24% .044 275);
+  box-shadow: 0 1.5rem 4rem #03041d66;
+  cursor: zoom-in;
+}
+.shots figure > a:hover { border-color: var(--mint); transform: translateY(-3px) }
+.shots img { display: block; width: 100%; height: auto; aspect-ratio: 1240 / 808; object-fit: contain }
+.shots figcaption { margin-top: .95rem; color: var(--muted); font-size: 1rem; line-height: 1.55; max-width: 54ch }
+.shots figcaption strong { color: var(--white); font-weight: 680 }
+.shots figcaption code { font-size: .88em }
+@media (max-width: 780px) { .shots { grid-template-columns: 1fr; gap: 1.6rem } }
 
 /* The panel and JSON views use the same fictional radios. */
 #architecture .window { box-shadow: 0 1.5rem 4rem #03041d66 }
